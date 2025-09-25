@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionnaire de Zones d'Arrêt et Itinéraires</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Custom styles for better UX -->
+    <style>
+        .instructions-banner {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.9rem;
+        }
+        
+        .instructions-banner h3 {
+            margin-top: 0;
+            color: #0d47a1;
+        }
+        
+        .instructions-banner ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+        
+        .instructions-banner li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-route"></i> Gestionnaire de Zones d'Arrêt et Itinéraires</h1>
+        </header>
+        
+        <!-- Instructions Banner -->
+        <!-- <div class="instructions-banner">
+            <h3><i class="fas fa-info-circle"></i> Comment utiliser cette application</h3>
+            <ul>
+                <li><b>Étape 1:</b> Créez des zones d'arrêt en cliquant sur le bouton "Ajouter une zone d'arrêt"</li>
+                <li><b>Étape 2:</b> Connectez les zones pour créer des itinéraires de transport</li>
+                <li><b>Étape 3:</b> Visualisez et gérez vos itinéraires dans la liste des segments</li>
+            </ul>
+        </div> -->
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="panel-section">
+                    <h2><i class="fas fa-download"></i> Import/Export</h2>
+                    <div class="import-export-buttons">
+                        <button id="importBtn" class="btn btn-secondary"><i class="fas fa-file-import"></i> Importer JSON</button>
+                        <button id="exportBtn" class="btn btn-primary"><i class="fas fa-file-export"></i> Exporter JSON</button>
+                    </div>
+                    <div id="jsonOutput" class="json-output hidden">
+                        <h3>Données JSON :</h3>
+                        <pre id="jsonData"></pre>
+                        <button id="closeJsonBtn" class="btn btn-secondary">Fermer</button>
+                    </div>
+                </div>
+
+                <!-- Points Section -->
+                <div class="panel-section">
+                    <h2>
+                        <i class="fas fa-map-marker-alt"></i> Zones d'Arrêt
+                        <button id="addPointModeBtn" class="btn-icon" title="Ajouter une zone d'arrêt">
+                            <i class="fas fa-plus-circle"></i>
+                        </button>
+                    </h2>
+                    <div class="search-box">
+                        <input type="text" id="pointSearch" placeholder="Rechercher une zone...">
+                    </div>
+                    <ul id="pointsList" class="item-list"></ul>
+                </div>
+
+                <!-- Segments Section -->
+                <div class="panel-section">
+                    <h2>
+                        <i class="fas fa-road"></i> Segments
+                        <button id="addSegmentBtn" class="btn-icon" title="Ajouter un segment">
+                            <i class="fas fa-plus-circle"></i>
+                        </button>
+                    </h2>
+                    <div class="search-box">
+                        <input type="text" id="segmentSearch" placeholder="Rechercher un segment...">
+                    </div>
+                    <ul id="segmentsList" class="item-list"></ul>
+                </div>
+
+                <!-- Routes Section -->
+                <!-- <div class="panel-section">
+                    <h2>
+                        <i class="fas fa-route"></i> Itinéraires
+                        <button id="addRouteBtn" class="btn-icon" title="Ajouter un itinéraire">
+                            <i class="fas fa-plus-circle"></i>
+                        </button>
+                    </h2>
+                    <div class="search-box">
+                        <input type="text" id="routeSearch" placeholder="Rechercher un itinéraire...">
+                    </div>
+                    <ul id="routesList" class="item-list"></ul>
+                </div> -->
+
+            </aside>
+
+            <!-- Map Area -->
+            <main class="map-area">
+                <div id="map"></div>
+                
+                <!-- Point Form Modal -->
+                <div id="pointModal" class="modal hidden">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2 id="pointModalTitle">Ajouter une Zone d'Arrêt</h2>
+                        <form id="pointForm">
+                            <input type="hidden" id="pointId">
+                            <div class="form-group">
+                                <label for="pointName">Nom de la Zone:</label>
+                                <input type="text" id="pointName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pointLat">Latitude (Centre):</label>
+                                <input type="number" id="pointLat" step="any" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pointLng">Longitude (Centre):</label>
+                                <input type="number" id="pointLng" step="any" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" id="cancelPointBtn" class="btn btn-secondary">Annuler</button>
+                                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Segment Form Modal -->
+                <div id="segmentModal" class="modal hidden">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2 id="segmentModalTitle">Ajouter un Segment</h2>
+                        <p style="color: #666; font-size: 0.9rem;">Connectez les zones d'arrêt pour créer un itinéraire</p>
+                        <form id="segmentForm">
+                            <input type="hidden" id="segmentId">
+                            <div class="form-group">
+                                <label for="segmentName">Nom de la Ligne:</label>
+                                <input type="text" id="segmentName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="transportType">Type de Transport:</label>
+                                <select id="transportType" required>
+                                    <option value="marche">Marche</option>
+                                    <option value="taxi">Taxi</option>
+                                    <option value="gbaka">Gbaka</option>
+                                    <option value="bus">Bus</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="segmentCost">Coût Approximatif (FCFA):</label>
+                                <input type="number" id="segmentCost" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="segmentPoints">Zones d'Arrêt:</label>
+                                <select id="segmentPoints" multiple size="5"></select>
+                                <small>Sélectionnez les zones d'arrêt que cette ligne relie</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" id="cancelSegmentBtn" class="btn btn-secondary">Annuler</button>
+                                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Route Form Modal -->
+                <div id="routeModal" class="modal hidden">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2 id="routeModalTitle">Créer un Itinéraire</h2>
+                        <p style="color: #666; font-size: 0.9rem;">Combinez plusieurs segments pour créer un itinéraire complet</p>
+                        <form id="routeForm">
+                            <input type="hidden" id="routeId">
+                            <div class="form-group">
+                                <label for="routeName">Nom de l'Itinéraire:</label>
+                                <input type="text" id="routeName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="routeSegments">Segments:</label>
+                                <select id="routeSegments" multiple size="5"></select>
+                                <small>Sélectionnez les segments qui composent cet itinéraire</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="routeDescription">Description:</label>
+                                <textarea id="routeDescription" rows="3"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" id="cancelRouteBtn" class="btn btn-secondary">Annuler</button>
+                                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Import Modal -->
+                <div id="importModal" class="modal hidden">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2>Importer des Données JSON</h2>
+                        <form id="importForm">
+                            <div class="form-group">
+                                <label for="jsonFile">Sélectionnez un fichier JSON:</label>
+                                <input type="file" id="jsonFile" accept=".json" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" id="cancelImportBtn" class="btn btn-secondary">Annuler</button>
+                                <button type="submit" class="btn btn-primary">Importer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- App JS -->
+    <script src="app.js"></script>
+    
+    <!-- Relationship Visualization Script -->
+    <script>
+        // Function to visualize zone-segment relationships
+        function visualizeRelationships() {
+            // This would be called when we want to show connections between zones and segments
+            console.log('Visualizing relationships between zones and segments');
+        }
+    </script>
+</body>
+</html>

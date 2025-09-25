@@ -1,0 +1,644 @@
+/* Improve the overall appearance */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    height: 100vh;
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+/* Header improvements */
+header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1a2530 100%);
+    color: white;
+    padding: 0 20px;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+header h1 i {
+    margin-right: 10px;
+    color: var(--secondary-color);
+}
+
+/* Sidebar improvements */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: white;
+    border-right: 1px solid #ddd;
+    overflow-y: auto;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.08);
+}
+
+/* Panel section improvements */
+.panel-section {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 25px;
+}
+
+.panel-section:last-child {
+    border-bottom: none;
+}
+
+.panel-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+    font-weight: 600;
+}
+
+.panel-section h2 i {
+    margin-right: 10px;
+    color: var(--secondary-color);
+}
+
+/* Search box improvements */
+.search-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Item list improvements */
+.item-list li {
+    padding: 15px 12px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background-color: #fafafa;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.item-list li:hover {
+    background-color: #f0f5ff;
+    border-color: var(--secondary-color);
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.15);
+}
+
+.item-list li.selected {
+    background-color: #e1f0ff;
+    border-color: var(--secondary-color);
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.25);
+}
+
+/* Item header improvements */
+.item-list li .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.item-list li .item-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+/* Item actions improvements */
+.item-list li .item-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.item-list li .item-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--gray-color);
+    font-size: 0.95rem;
+    padding: 5px;
+    border-radius: 3px;
+    transition: all 0.2s;
+}
+
+.item-list li .item-actions button:hover {
+    color: var(--primary-color);
+    background-color: rgba(44, 62, 80, 0.1);
+}
+
+/* Item details improvements */
+.item-list li .item-details {
+    font-size: 0.9rem;
+    color: var(--gray-color);
+    margin-top: 5px;
+}
+
+.item-list li .item-details span {
+    display: block;
+    margin-bottom: 3px;
+}
+
+/* No results message */
+.item-list .no-results {
+    text-align: center;
+    padding: 25px;
+    color: var(--gray-color);
+    font-style: italic;
+    background-color: #fafafa;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+/* Map area improvements */
+.map-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background-color: #fafafa;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    background-color: #eee;
+    border-left: 1px solid #ddd;
+}
+
+/* Button improvements */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    font-weight: 500;
+    text-align: center;
+    justify-content: center;
+}
+
+.btn i {
+    font-size: 0.95rem;
+}
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    color: white;
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-secondary {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+    background-color: #d5dbdb;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary:active {
+    transform: translateY(1px);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+    box-shadow: 0 2px 4px rgba(231, 76, 60, 0.3);
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+    box-shadow: 0 4px 8px rgba(231, 76, 60, 0.4);
+}
+
+.btn-danger:active {
+    transform: translateY(1px);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    color: var(--primary-color);
+    background-color: rgba(44, 62, 80, 0.1);
+}
+
+.btn-zone {
+    background-color: var(--zone-color);
+    color: white;
+    box-shadow: 0 2px 4px rgba(155, 89, 182, 0.3);
+}
+
+.btn-zone:hover {
+    background-color: #8e44ad;
+    box-shadow: 0 4px 8px rgba(155, 89, 182, 0.4);
+}
+
+.btn-zone:active {
+    transform: translateY(1px);
+}
+
+.btn-route {
+    background-color: var(--route-color);
+    color: white;
+    box-shadow: 0 2px 4px rgba(243, 156, 18, 0.3);
+}
+
+.btn-route:hover {
+    background-color: #d35400;
+    box-shadow: 0 4px 8px rgba(243, 156, 18, 0.4);
+}
+
+.btn-route:active {
+    transform: translateY(1px);
+}
+
+.import-export-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.import-export-buttons .btn {
+    justify-content: center;
+}
+
+/* Form improvements */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background-color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.form-group select[multiple] {
+    height: auto;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 5px;
+    color: var(--gray-color);
+    font-size: 0.8rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+/* Modal improvements */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal:not(.hidden) {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal.hidden {
+    display: flex;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 25px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal:not(.hidden) .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.modal-content .close:hover {
+    color: #333;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    padding-right: 30px;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* Main content improvements */
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    background-color: #fafafa;
+}
+
+/* Utility classes */
+.hidden {
+    display: none;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-danger {
+    color: var(--danger-color);
+}
+
+.text-success {
+    color: var(--success-color);
+}
+
+.text-warning {
+    color: var(--warning-color);
+}
+
+/* Focus styles for accessibility */
+:focus {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Transport type colors */
+.transport-marche {
+    border-left: 4px solid #95a5a6;
+    background-color: rgba(149, 165, 166, 0.05);
+}
+
+.transport-taxi {
+    border-left: 4px solid #3498db;
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+.transport-gbaka {
+    border-left: 4px solid #27ae60;
+    background-color: rgba(39, 174, 96, 0.05);
+}
+
+.transport-bus {
+    border-left: 4px solid #e74c3c;
+    background-color: rgba(231, 76, 60, 0.05);
+}
+
+/* Segment item styles */
+.item-list li.segment-item {
+    border-left: 4px solid var(--secondary-color);
+}
+
+/* Zone item styles */
+.item-list li.zone-item {
+    border-left: 4px solid var(--zone-color);
+}
+
+/* Transport type badges */
+.transport-type-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.transport-type-marche {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.transport-type-taxi {
+    background-color: #3498db;
+    color: white;
+}
+
+.transport-type-gbaka {
+    background-color: #27ae60;
+    color: white;
+}
+
+.transport-type-bus {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* Zone badge */
+.zone-badge {
+    background-color: var(--zone-color);
+    color: white;
+}
+
+/* Zone color */
+.zone-marker {
+    background-color: var(--zone-color);
+    border: 2px solid white;
+}
+
+/* Route color */
+.route-marker {
+    background-color: var(--route-color);
+    border: 2px solid white;
+}
+
+/* Drawing instructions */
+.drawing-instructions {
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    font-size: 0.9rem;
+}
+
+.drawing-instructions b {
+    color: var(--primary-color);
+}
+
+/* Zone instructions */
+.zone-instructions {
+    background: #f8f9fa;
+    border-left: 4px solid var(--zone-color);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Route instructions */
+.route-instructions {
+    background: #f8f9fa;
+    border-left: 4px solid var(--route-color);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Leaflet controls */
+.leaflet-control-zoom {
+    border: none !important;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.4) !important;
+    border-radius: 4px !important;
+}
+
+.leaflet-control-zoom a {
+    background-color: white !important;
+    color: #333 !important;
+    border: none !important;
+    width: 30px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+}
+
+.leaflet-control-attribution {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Zone marker */
+.zone-marker-icon {
+    background-color: var(--zone-color);
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* Route marker */
+.route-marker-icon {
+    background-color: var(--route-color);
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* End of stylesheet */
