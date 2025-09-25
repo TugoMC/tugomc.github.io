@@ -1,4 +1,32 @@
-/* Improve the overall appearance */
+/* Variables */
+:root {
+    --primary-color: #2c3e50; /* Dark blue - for headers and primary elements */
+    --secondary-color: #3498db; /* Bright blue - for buttons and highlights */
+    --accent-color: #e74c3c; /* Vibrant red - for danger and important elements */
+    --light-color: #ecf0f1; /* Light gray - for secondary buttons */
+    --dark-color: #2c3e50; /* Dark blue - for text */
+    --success-color: #27ae60; /* Vibrant green - for success messages */
+    --warning-color: #f39c12; /* Vibrant orange - for warnings */
+    --danger-color: #e74c3c; /* Vibrant red - for danger */
+    --gray-color: #7f8c8d; /* Medium gray - for secondary text */
+    --zone-color: #9b59b6; /* Vibrant purple - for zones */
+    --route-color: #f39c12; /* Vibrant orange - for routes */
+    --sidebar-width: 350px;
+    --header-height: 60px;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f5f7fa;
@@ -8,7 +36,7 @@ body {
     line-height: 1.5;
 }
 
-/* Header improvements */
+/* Header improvements - more visually appealing */
 header {
     background: linear-gradient(135deg, var(--primary-color) 0%, #1a2530 100%);
     color: white;
@@ -16,21 +44,24 @@ header {
     height: var(--header-height);
     display: flex;
     align-items: center;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.3);
     z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
 header h1 {
     font-size: 1.5rem;
     font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 
 header h1 i {
     margin-right: 10px;
     color: var(--secondary-color);
+    text-shadow: none;
 }
 
-/* Sidebar improvements */
+/* Sidebar improvements - more visually distinct */
 .sidebar {
     width: var(--sidebar-width);
     background-color: white;
@@ -40,13 +71,19 @@ header h1 i {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    box-shadow: 2px 0 10px rgba(0,0,0,0.08);
+    box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+    background: linear-gradient(to right, #ffffff 0%, #fafafa 100%);
+    height: calc(100vh - var(--header-height));
 }
 
-/* Panel section improvements */
+/* Panel section improvements - more distinct */
 .panel-section {
     border-bottom: 1px solid #eee;
     padding-bottom: 25px;
+    background-color: white;
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 
 .panel-section:last-child {
@@ -70,7 +107,11 @@ header h1 i {
     color: var(--secondary-color);
 }
 
-/* Search box improvements */
+/* Search box improvements - more visually appealing */
+.search-box {
+    margin-bottom: 15px;
+}
+
 .search-box input {
     width: 100%;
     padding: 10px 12px;
@@ -78,15 +119,21 @@ header h1 i {
     border-radius: 4px;
     font-size: 0.95rem;
     transition: all 0.2s;
+    background-color: #fff;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
 }
 
 .search-box input:focus {
     outline: none;
     border-color: var(--secondary-color);
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1), inset 0 1px 2px rgba(0,0,0,0.1);
 }
 
-/* Item list improvements */
+/* Item list improvements - more visually distinct */
+.item-list {
+    list-style: none;
+}
+
 .item-list li {
     padding: 15px 12px;
     border: 1px solid #eee;
@@ -102,28 +149,65 @@ header h1 i {
     background-color: #f0f5ff;
     border-color: var(--secondary-color);
     box-shadow: 0 2px 8px rgba(52, 152, 219, 0.15);
+    transform: translateY(-1px);
 }
 
 .item-list li.selected {
     background-color: #e1f0ff;
     border-color: var(--secondary-color);
     box-shadow: 0 2px 8px rgba(52, 152, 219, 0.25);
+    transform: translateY(-1px);
 }
 
-/* Item header improvements */
+/* Segment item styles - more distinct */
+.item-list li.segment-item {
+    border-left: 4px solid var(--secondary-color);
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+.item-list li.segment-item:hover {
+    background-color: rgba(52, 152, 219, 0.1);
+    border-color: var(--secondary-color);
+}
+
+.item-list li.segment-item.selected {
+    background-color: rgba(52, 152, 219, 0.2);
+    border-color: var(--secondary-color);
+}
+
+/* Zone item styles - more distinct */
+.item-list li.zone-item {
+    border-left: 4px solid var(--zone-color);
+    background-color: rgba(155, 89, 182, 0.05);
+}
+
+.item-list li.zone-item:hover {
+    background-color: rgba(155, 89, 182, 0.1);
+    border-color: var(--zone-color);
+}
+
+.item-list li.zone-item.selected {
+    background-color: rgba(155, 89, 182, 0.2);
+    border-color: var(--zone-color);
+}
+
+/* Item header improvements - more visually appealing */
 .item-list li .item-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #f0f0f0;
 }
 
 .item-list li .item-title {
     font-weight: 600;
     font-size: 1.05rem;
+    color: var(--dark-color);
 }
 
-/* Item actions improvements */
+/* Item actions improvements - more visually appealing */
 .item-list li .item-actions {
     display: flex;
     gap: 5px;
@@ -138,26 +222,43 @@ header h1 i {
     padding: 5px;
     border-radius: 3px;
     transition: all 0.2s;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .item-list li .item-actions button:hover {
     color: var(--primary-color);
     background-color: rgba(44, 62, 80, 0.1);
+    transform: scale(1.1);
 }
 
-/* Item details improvements */
+.item-list li .item-actions button:active {
+    transform: scale(0.95);
+}
+
+/* Item details improvements - more readable */
 .item-list li .item-details {
     font-size: 0.9rem;
     color: var(--gray-color);
     margin-top: 5px;
+    padding: 8px 0;
+    border-top: 1px dashed #eee;
 }
 
 .item-list li .item-details span {
     display: block;
     margin-bottom: 3px;
+    padding: 2px 0;
 }
 
-/* No results message */
+.item-list li .item-details b {
+    color: var(--dark-color);
+}
+
+/* No results message - more visually appealing */
 .item-list .no-results {
     text-align: center;
     padding: 25px;
@@ -166,14 +267,17 @@ header h1 i {
     background-color: #fafafa;
     border-radius: 6px;
     margin-bottom: 10px;
+    border: 1px dashed #eee;
+    font-size: 1rem;
 }
 
-/* Map area improvements */
+/* Map area improvements - more visually appealing */
 .map-area {
     flex: 1;
     position: relative;
     overflow: hidden;
     background-color: #fafafa;
+    border-left: 1px solid #ddd;
 }
 
 #map {
@@ -181,9 +285,10 @@ header h1 i {
     width: 100%;
     background-color: #eee;
     border-left: 1px solid #ddd;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
 }
 
-/* Button improvements */
+/* Button improvements - more visually appealing */
 .btn {
     padding: 10px 15px;
     border: none;
@@ -197,6 +302,7 @@ header h1 i {
     font-weight: 500;
     text-align: center;
     justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .btn i {
@@ -212,6 +318,7 @@ header h1 i {
 .btn-primary:hover {
     background-color: #2980b9;
     box-shadow: 0 4px 8px rgba(52, 152, 219, 0.4);
+    transform: translateY(-1px);
 }
 
 .btn-primary:active {
@@ -227,6 +334,7 @@ header h1 i {
 .btn-secondary:hover {
     background-color: #d5dbdb;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
 }
 
 .btn-secondary:active {
@@ -242,6 +350,7 @@ header h1 i {
 .btn-danger:hover {
     background-color: #c0392b;
     box-shadow: 0 4px 8px rgba(231, 76, 60, 0.4);
+    transform: translateY(-1px);
 }
 
 .btn-danger:active {
@@ -262,6 +371,11 @@ header h1 i {
 .btn-icon:hover {
     color: var(--primary-color);
     background-color: rgba(44, 62, 80, 0.1);
+    transform: scale(1.1);
+}
+
+.btn-icon:active {
+    transform: scale(0.95);
 }
 
 .btn-zone {
@@ -273,6 +387,7 @@ header h1 i {
 .btn-zone:hover {
     background-color: #8e44ad;
     box-shadow: 0 4px 8px rgba(155, 89, 182, 0.4);
+    transform: translateY(-1px);
 }
 
 .btn-zone:active {
@@ -288,12 +403,14 @@ header h1 i {
 .btn-route:hover {
     background-color: #d35400;
     box-shadow: 0 4px 8px rgba(243, 156, 18, 0.4);
+    transform: translateY(-1px);
 }
 
 .btn-route:active {
     transform: translateY(1px);
 }
 
+/* Import/export buttons - more visually appealing */
 .import-export-buttons {
     display: flex;
     flex-direction: column;
@@ -302,9 +419,10 @@ header h1 i {
 
 .import-export-buttons .btn {
     justify-content: center;
+    padding: 12px 15px;
 }
 
-/* Form improvements */
+/* Form improvements - more visually appealing */
 .form-group {
     margin-bottom: 15px;
 }
@@ -326,6 +444,7 @@ header h1 i {
     font-size: 1rem;
     transition: all 0.2s;
     background-color: #fff;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
 }
 
 .form-group input:focus,
@@ -333,7 +452,7 @@ header h1 i {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--secondary-color);
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1), inset 0 1px 2px rgba(0,0,0,0.1);
 }
 
 .form-group select[multiple] {
@@ -356,14 +475,44 @@ header h1 i {
     border-top: 1px solid #eee;
 }
 
-/* Modal improvements */
+/* JSON Output - more visually appealing */
+.json-output {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.json-output.hidden {
+    display: none;
+}
+
+.json-output pre {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 15px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin-bottom: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Modal improvements - more visually appealing */
 .modal {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.5);
+    background-color: rgba(0,0,0,0.6);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -391,9 +540,10 @@ header h1 i {
     overflow-y: auto;
     position: relative;
     padding: 25px;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
     transform: translateY(-20px);
     transition: transform 0.3s ease;
+    border: 1px solid #eee;
 }
 
 .modal:not(.hidden) .modal-content {
@@ -407,10 +557,18 @@ header h1 i {
     font-size: 1.5rem;
     cursor: pointer;
     color: #aaa;
+    transition: all 0.2s;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
 }
 
 .modal-content .close:hover {
     color: #333;
+    background-color: #f0f0f0;
 }
 
 .modal-content h2 {
@@ -420,19 +578,23 @@ header h1 i {
     padding-right: 30px;
     font-size: 1.4rem;
     font-weight: 600;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
 }
 
-/* Main content improvements */
+/* Main content improvements - more visually appealing */
 .main-content {
     display: flex;
     flex: 1;
     overflow: hidden;
     background-color: #fafafa;
+    background: linear-gradient(to bottom, #fafafa 0%, #f5f7fa 100%);
+    height: calc(100vh - var(--header-height));
 }
 
-/* Utility classes */
+/* Utility classes - more useful */
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 .text-center {
@@ -451,13 +613,46 @@ header h1 i {
     color: var(--warning-color);
 }
 
-/* Focus styles for accessibility */
+.text-primary {
+    color: var(--primary-color);
+}
+
+.text-secondary {
+    color: var(--secondary-color);
+}
+
+.text-zone {
+    color: var(--zone-color);
+}
+
+.text-route {
+    color: var(--route-color);
+}
+
+/* Focus styles for accessibility - better */
 :focus {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Specific focus styles for better visibility */
+.btn:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.search-box input:focus {
     outline: 2px solid var(--secondary-color);
     outline-offset: 2px;
 }
 
-/* Scrollbar styles */
+.item-list li:focus {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: -2px;
+    border-radius: 6px;
+}
+
+/* Scrollbar styles - more visually appealing */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -465,6 +660,7 @@ header h1 i {
 
 ::-webkit-scrollbar-track {
     background: #f1f1f1;
+    border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -476,46 +672,43 @@ header h1 i {
     background: #a8a8a8;
 }
 
-/* Transport type colors */
+/* For Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+/* Transport type colors - more vibrant and distinguishable */
 .transport-marche {
     border-left: 4px solid #95a5a6;
-    background-color: rgba(149, 165, 166, 0.05);
+    background-color: rgba(149, 165, 166, 0.1);
 }
 
 .transport-taxi {
     border-left: 4px solid #3498db;
-    background-color: rgba(52, 152, 219, 0.05);
+    background-color: rgba(52, 152, 219, 0.1);
 }
 
 .transport-gbaka {
     border-left: 4px solid #27ae60;
-    background-color: rgba(39, 174, 96, 0.05);
+    background-color: rgba(39, 174, 96, 0.1);
 }
 
 .transport-bus {
     border-left: 4px solid #e74c3c;
-    background-color: rgba(231, 76, 60, 0.05);
+    background-color: rgba(231, 76, 60, 0.1);
 }
 
-/* Segment item styles */
-.item-list li.segment-item {
-    border-left: 4px solid var(--secondary-color);
-}
-
-/* Zone item styles */
-.item-list li.zone-item {
-    border-left: 4px solid var(--zone-color);
-}
-
-/* Transport type badges */
+/* Transport type badges - more visible */
 .transport-type-badge {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 3px 8px;
     border-radius: 12px;
-    font-size: 0.7rem;
-    font-weight: 500;
+    font-size: 0.75rem;
+    font-weight: 600;
     margin-left: 5px;
     vertical-align: middle;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
 }
 
 .transport-type-marche {
@@ -556,20 +749,22 @@ header h1 i {
     border: 2px solid white;
 }
 
-/* Drawing instructions */
+/* Drawing instructions - more visible */
 .drawing-instructions {
     background: white;
     padding: 15px;
     border-radius: 5px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
     font-size: 0.9rem;
+    border: 1px solid #eee;
 }
 
 .drawing-instructions b {
     color: var(--primary-color);
+    font-weight: 600;
 }
 
-/* Zone instructions */
+/* Zone instructions - more visible */
 .zone-instructions {
     background: #f8f9fa;
     border-left: 4px solid var(--zone-color);
@@ -577,10 +772,12 @@ header h1 i {
     margin: 15px 0;
     border-radius: 0 4px 4px 0;
     font-size: 0.9rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    border-left: 4px solid var(--zone-color);
 }
 
-/* Route instructions */
+/* Route instructions - more visible */
 .route-instructions {
     background: #f8f9fa;
     border-left: 4px solid var(--route-color);
@@ -588,10 +785,12 @@ header h1 i {
     margin: 15px 0;
     border-radius: 0 4px 4px 0;
     font-size: 0.9rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    border-left: 4px solid var(--route-color);
 }
 
-/* Leaflet controls */
+/* Leaflet controls - more visually appealing */
 .leaflet-control-zoom {
     border: none !important;
     box-shadow: 0 1px 5px rgba(0,0,0,0.4) !important;
@@ -605,13 +804,22 @@ header h1 i {
     width: 30px !important;
     height: 30px !important;
     line-height: 30px !important;
+    transition: all 0.2s !important;
+}
+
+.leaflet-control-zoom a:hover {
+    background-color: #f0f0f0 !important;
+    transform: scale(1.05) !important;
 }
 
 .leaflet-control-attribution {
     background-color: rgba(255, 255, 255, 0.8) !important;
+    border-radius: 4px !important;
+    padding: 0 5px !important;
+    font-size: 0.8rem !important;
 }
 
-/* Zone marker */
+/* Zone marker - more visible */
 .zone-marker-icon {
     background-color: var(--zone-color);
     border: 2px solid white;
@@ -624,9 +832,10 @@ header h1 i {
     color: white;
     font-weight: bold;
     font-size: 12px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
 }
 
-/* Route marker */
+/* Route marker - more visible */
 .route-marker-icon {
     background-color: var(--route-color);
     border: 2px solid white;
@@ -639,6 +848,53 @@ header h1 i {
     color: white;
     font-weight: bold;
     font-size: 12px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+/* Responsive - more visually appealing */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: 40%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    #map {
+        height: 60%;
+    }
+    
+    :root {
+        --sidebar-width: 100%;
+        --header-height: 50px;
+    }
+    
+    header h1 {
+        font-size: 1.2rem;
+    }
+    
+    .panel-section h2 {
+        font-size: 1.1rem;
+    }
+    
+    .item-list li .item-title {
+        font-size: 1rem;
+    }
+    
+    .btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
 }
 
 /* End of stylesheet */
